@@ -1,0 +1,7 @@
+# Zabbix Smart Self-Healing
+
+Projeto experimental da 11 Consultoria para recuperação automática de serviços Windows monitorados pelo Zabbix. A arquitetura prevê coleta de estado, trigger, ação restrita e confirmação da recuperação pela coleta seguinte.
+
+**Status:** desenvolvimento, sem versão estável. Compatibilidade alvo: Zabbix 7.4 e Windows PowerShell 5.1. O código precisa ser validado em laboratório.
+
+Consulte [configuração do Zabbix](docs/zabbix-configuration.md), [segurança](SECURITY.md) e [contribuição](CONTRIBUTING.md). Licença MIT.
