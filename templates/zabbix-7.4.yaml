@@ -1,0 +1,36 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: 4e3d083d303440588ee38b8ce613ed8a
+      name: 'Templates/11 Consultoria'
+  templates:
+    - uuid: c1be39db722447dab5e5cf76ea74db7f
+      template: 'Windows Services by Smart Self-Healing'
+      name: 'Windows Services by Smart Self-Healing'
+      description: 'Experimental monitoring for one explicitly selected Windows service per host.'
+      groups:
+        - name: 'Templates/11 Consultoria'
+      macros:
+        - macro: '{$SELFHEALING.SERVICE}'
+          value: 'ExampleService'
+          description: 'Set to the internal Windows service name on the host.'
+      items:
+        - uuid: 33d2fcf087d748c58e926ab292567c50
+          name: 'Windows service state'
+          type: ZABBIX_PASSIVE
+          key: 'service.info[{$SELFHEALING.SERVICE},state]'
+          delay: 1m
+          trends: '0'
+          value_type: UNSIGNED
+          triggers:
+            - uuid: ea66029b296146e2ad4304c4ef66712e
+              expression: 'count(/Windows Services by Smart Self-Healing/service.info[{$SELFHEALING.SERVICE},state],#3,"eq",6)=3'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'last(/Windows Services by Smart Self-Healing/service.info[{$SELFHEALING.SERVICE},state])=0'
+              name: 'Windows service {$SELFHEALING.SERVICE} is stopped'
+              priority: HIGH
+              type: SINGLE
+              description: 'Three consecutive Stopped samples open a problem. A Running sample confirms recovery.'
+              tags:
+                - tag: self-healing
+                  value: windows-service-stopped

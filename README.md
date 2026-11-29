@@ -24,7 +24,8 @@ flowchart TD
 
 ## Getting started
 
-- Read the [Zabbix configuration draft](docs/zabbix-configuration.md).
+- Import the experimental [Zabbix 7.4 template](templates/zabbix-7.4.yaml) in a lab.
+- Read the [Zabbix configuration and recovery action guide](docs/zabbix-configuration.md).
 - Review the [security guidance](SECURITY.md).
 - Validate the configuration in an isolated Windows lab before production.
 
