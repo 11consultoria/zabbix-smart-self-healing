@@ -1,0 +1,1 @@
+# zabbix-smart-self-healing
