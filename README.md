@@ -30,9 +30,11 @@ flowchart TD
 
 ## Project status
 
-Experimental documentation-first project. Target: Zabbix 7.4 and Windows PowerShell 5.1. No stable release or validated distributable recovery script yet.
+Experimental documentation-first project. Target: Zabbix 7.4 and Windows PowerShell 5.1. No stable release. An experimental [recovery script](scripts/Invoke-SelfHealing.ps1) is available but has not been runtime-tested.
 
-Planned: allowlisted recovery script, cooldown, bounded attempts, event logging, lab tests and optional n8n integration.
+Implemented in prototype: allowlist, cooldown, bounded attempts, per-service mutex and JSONL logging. Pending: lab tests and optional n8n integration.
+
+See [lab installation](docs/installation.md) and [example configuration](examples/config.json).
 
 ## Community
 
